@@ -42,16 +42,18 @@ export const metadata: Metadata = {
 
 const FORMATS = [
   {
-    label: 'Main Stage',
+    label: 'Seminar',
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M3 9h18" />
+        <path d="M9 21V9" />
       </svg>
     ),
-    price: '$6,000',
+    price: '$1,500',
     travel: '+ Travel',
-    description: 'Keynote-level presentations designed for large general-session audiences. Authoritative, engaging delivery that positions your conference as the premier destination for retirement income education.',
-    ideal: 'Annual conferences, national advisor summits, association conventions',
+    description: 'Half-day or full-day training intensives for advisor teams, study groups, or firm-sponsored events. Custom curriculum, hands-on scenarios, and practical takeaways your team can use immediately.',
+    ideal: 'Advisor teams, firm training days, CE credit events, wholesaler education',
   },
   {
     label: 'Breakout Session',
@@ -69,18 +71,16 @@ const FORMATS = [
     ideal: 'Conference tracks, regional meetings, study groups, broker-dealer events',
   },
   {
-    label: 'Seminar',
+    label: 'Main Stage',
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <path d="M3 9h18" />
-        <path d="M9 21V9" />
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
       </svg>
     ),
-    price: '$1,500',
+    price: '$6,000',
     travel: '+ Travel',
-    description: 'Half-day or full-day training intensives for advisor teams, study groups, or firm-sponsored events. Custom curriculum, hands-on scenarios, and practical takeaways your team can use immediately.',
-    ideal: 'Advisor teams, firm training days, CE credit events, wholesaler education',
+    description: 'Keynote-level presentations designed for large general-session audiences. Authoritative, engaging delivery that positions your conference as the premier destination for retirement income education.',
+    ideal: 'Annual conferences, national advisor summits, association conventions',
   },
 ]
 
@@ -213,7 +213,7 @@ export default function SpeakingPage() {
             <div className="sp-speaker-card" id="cindi-hill">
               <div className="sp-speaker-photo-wrap sp-speaker-photo-wrap--green">
                 <img
-                  src="/assets/speakers/cindi-hill.jpg"
+                  src="https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/cindi-hill.jpg"
                   alt="Cindi Hill — Director of Social Security Education"
                   className="sp-speaker-photo"
                 />
@@ -243,7 +243,7 @@ export default function SpeakingPage() {
             <div className="sp-speaker-card sp-speaker-card--reverse" id="todd-valles">
               <div className="sp-speaker-photo-wrap sp-speaker-photo-wrap--blue">
                 <img
-                  src="/assets/speakers/todd-valles.jpg"
+                  src="https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/todd-valles.jpg"
                   alt="Todd Valles — Director of IRMAA & Medicare Education"
                   className="sp-speaker-photo"
                 />
