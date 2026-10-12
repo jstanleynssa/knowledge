@@ -159,7 +159,7 @@ export default function SpeakingPage() {
                 national conferences, regional summits, and advisor training events. Book Cindi Hill
                 or Todd Valles to deliver a presentation your attendees will reference for years.
               </p>
-              <a href="/contact?subject=speaking" className="sp-hero-cta">
+              <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-hero-cta">
                 Inquire About Booking
               </a>
             </div>
@@ -337,7 +337,7 @@ export default function SpeakingPage() {
                 we'll confirm availability and send a speaker agreement within 48 hours.
               </p>
               <div className="sp-cta-actions">
-                <a href="/contact?subject=speaking" className="sp-cta-primary">
+                <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-cta-primary">
                   Submit a Speaking Inquiry
                 </a>
                 <a href="mailto:jstanley@arpinstitute.com" className="sp-cta-secondary">

@@ -11,6 +11,7 @@ const SUBJECTS = [
   'Partnership / B2B Inquiry',
   'AXIOM Platform',
   'CALCULUS — Team & Firm Access',
+  'Speaking Engagement Inquiry',
   'Media & Press',
   'Other',
 ]
