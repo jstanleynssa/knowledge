@@ -297,6 +297,26 @@ export default function SpeakingPage() {
                     </div>
                   </div>
                 ))}
+                <div className="sp-topic-card sp-topic-card--green sp-topic-card--custom">
+                  <div className="sp-topic-custom-icon sp-topic-custom-icon--green">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="sp-topic-title">Want a Custom Topic?</h4>
+                    <p className="sp-topic-desc">
+                      Cindi regularly develops presentations tailored to a specific audience —
+                      from regional Social Security nuances to deep dives on the topics your
+                      members request most. If your attendees face a particular planning
+                      challenge, contact us to discuss a custom agenda built around it.
+                    </p>
+                    <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-topic-custom-link">
+                      Discuss a Custom Presentation →
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -321,6 +341,26 @@ export default function SpeakingPage() {
                     </div>
                   </div>
                 ))}
+                <div className="sp-topic-card sp-topic-card--blue sp-topic-card--custom">
+                  <div className="sp-topic-custom-icon sp-topic-custom-icon--blue">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="sp-topic-title">Want a Custom Topic?</h4>
+                    <p className="sp-topic-desc">
+                      Todd regularly builds presentations around the specific Medicare and IRMAA
+                      scenarios your audience faces — wholesaler education, firm training days,
+                      and conference tracks all call for different angles. Contact us and we'll
+                      develop a session built around your group's real planning challenges.
+                    </p>
+                    <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-topic-custom-link sp-topic-custom-link--blue">
+                      Discuss a Custom Presentation →
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
