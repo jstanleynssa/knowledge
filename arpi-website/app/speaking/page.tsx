@@ -51,9 +51,9 @@ const FORMATS = [
       </svg>
     ),
     price: '$1,500',
-    travel: '+ Travel',
-    description: 'Half-day or full-day training intensives for advisor teams, study groups, or firm-sponsored events. Custom curriculum, hands-on scenarios, and practical takeaways your team can use immediately.',
-    ideal: 'Advisor teams, firm training days, CE credit events, wholesaler education',
+    travel: '+ Travel and Lodging',
+    description: 'Bring an ARPI speaker to your client appreciation events or prospect seminars. A credentialed expert on Social Security or Medicare adds genuine value for your audience — and positions you as the advisor who brings the experts to the room.',
+    ideal: 'Advisor prospect seminars, client appreciation events, study groups, firm-hosted educational evenings',
   },
   {
     label: 'Breakout Session',
@@ -66,7 +66,7 @@ const FORMATS = [
       </svg>
     ),
     price: '$4,000',
-    travel: '+ Travel',
+    travel: '+ Travel and Lodging',
     description: 'Focused, interactive sessions for smaller audiences. Deeper dives into specific topics with Q&A and real-world case discussion — ideal for attendees who want to walk away with actionable guidance.',
     ideal: 'Conference tracks, regional meetings, study groups, broker-dealer events',
   },
@@ -78,7 +78,7 @@ const FORMATS = [
       </svg>
     ),
     price: '$6,000',
-    travel: '+ Travel',
+    travel: '+ Travel and Lodging',
     description: 'Keynote-level presentations designed for large general-session audiences. Authoritative, engaging delivery that positions your conference as the premier destination for retirement income education.',
     ideal: 'Annual conferences, national advisor summits, association conventions',
   },
