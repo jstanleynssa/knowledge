@@ -196,8 +196,8 @@ export default function SpeakingPage() {
           </div>
         </section>
 
-        {/* ── Speakers ──────────────────────────────────────────────────── */}
-        <section className="sp-section" style={{ background: '#fff' }}>
+        {/* ── Speakers + Topics (grouped) ───────────────────────────── */}
+        <section className="sp-section sp-speakers-section">
           <div className="container">
             <div className="sp-section-header">
               <div className="section-eyebrow">Our Speakers</div>
@@ -209,156 +209,144 @@ export default function SpeakingPage() {
               </p>
             </div>
 
-            {/* Cindi Hill */}
-            <div className="sp-speaker-card" id="cindi-hill">
-              <div className="sp-speaker-photo-wrap sp-speaker-photo-wrap--green">
-                <img
-                  src="https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/cindi-hill.jpg"
-                  alt="Cindi Hill — Director of Social Security Education"
-                  className="sp-speaker-photo"
-                />
-                <div className="sp-speaker-photo-fallback" aria-hidden="true">CH</div>
-              </div>
-              <div className="sp-speaker-bio">
-                <div className="sp-speaker-specialty sp-speaker-specialty--green">Social Security</div>
-                <h3 className="sp-speaker-name">Cindi Hill</h3>
-                <div className="sp-speaker-title">Director of Social Security Education, ARPI</div>
-                <div className="sp-speaker-creds">CFP® · ChFC® · RICP® · CRPC® · ABFP® · NSSA®</div>
-                <p className="sp-speaker-body">
-                  Cindi holds one of the deepest credential stacks in retirement income planning,
-                  backed by 33 years at TruStage consulting credit union investment programs and
-                  advisors nationwide on IRA strategy, Social Security, and Medicare planning. A
-                  national speaker at industry conferences and advisor events, she launched CKH
-                  Consulting LLC in 2025 before joining ARPI to oversee the NSSA® curriculum and
-                  continuing education. Her presentations balance regulatory precision with the
-                  practical, client-ready language advisors actually need.
-                </p>
-                <a href="#ss-topics" className="sp-speaker-topics-link">
-                  View Social Security Topics →
-                </a>
-              </div>
-            </div>
-
-            {/* Todd Valles */}
-            <div className="sp-speaker-card sp-speaker-card--reverse" id="todd-valles">
-              <div className="sp-speaker-photo-wrap sp-speaker-photo-wrap--blue">
-                <img
-                  src="https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/todd-valles.jpg"
-                  alt="Todd Valles — Director of IRMAA & Medicare Education"
-                  className="sp-speaker-photo"
-                />
-                <div className="sp-speaker-photo-fallback" aria-hidden="true">TV</div>
-              </div>
-              <div className="sp-speaker-bio">
-                <div className="sp-speaker-specialty sp-speaker-specialty--blue">IRMAA &amp; Medicare</div>
-                <h3 className="sp-speaker-name">Todd Valles</h3>
-                <div className="sp-speaker-title">Director of IRMAA &amp; Medicare Education, ARPI</div>
-                <div className="sp-speaker-creds">IRMAACP®</div>
-                <p className="sp-speaker-body">
-                  Todd brings nearly a decade of experience as VP of Separate Account Sales at
-                  T. Rowe Price, working directly with annuity wholesalers at major carriers across
-                  the country. That front-line wholesaler experience — understanding precisely how
-                  advisors think about annuity products alongside Medicare and income planning — is
-                  the foundation of his ARPI presentations. He designs and delivers the IRMAACP™
-                  certification curriculum and presents Medicare and IRMAA strategy to wholesaler
-                  teams and advisor audiences nationwide. His sessions are known for making
-                  complex Medicare mechanics accessible and immediately actionable.
-                </p>
-                <a href="#irmaa-topics" className="sp-speaker-topics-link sp-speaker-topics-link--blue">
-                  View IRMAA &amp; Medicare Topics →
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Topics ────────────────────────────────────────────────────── */}
-        <section className="sp-section" style={{ background: 'var(--bg-soft)', borderTop: '1px solid var(--border)' }}>
-          <div className="container">
-
-            {/* Social Security Topics */}
-            <div className="sp-topics-block" id="ss-topics">
-              <div className="sp-topics-header sp-topics-header--green">
-                <div className="sp-topics-speaker-badge">
-                  <div className="sp-topics-avatar sp-topics-avatar--green">CH</div>
-                  <div>
-                    <div className="sp-topics-speaker-name">Cindi Hill</div>
-                    <div className="sp-topics-speaker-sub">Social Security Topics</div>
-                  </div>
+            {/* ── Cindi Hill ── */}
+            <div className="sp-speaker-block" id="cindi-hill">
+              <div className="sp-speaker-card">
+                <div className="sp-speaker-photo-wrap sp-speaker-photo-wrap--green">
+                  <img
+                    src="https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/cindi-hill.jpg"
+                    alt="Cindi Hill — Director of Social Security Education"
+                    className="sp-speaker-photo"
+                  />
+                  <div className="sp-speaker-photo-fallback" aria-hidden="true">CH</div>
+                </div>
+                <div className="sp-speaker-bio">
+                  <div className="sp-speaker-specialty sp-speaker-specialty--green">Social Security</div>
+                  <h3 className="sp-speaker-name">Cindi Hill</h3>
+                  <div className="sp-speaker-title">Director of Social Security Education, ARPI</div>
+                  <div className="sp-speaker-creds">CFP® · ChFC® · RICP® · CRPC® · ABFP® · NSSA®</div>
+                  <p className="sp-speaker-body">
+                    Cindi holds one of the deepest credential stacks in retirement income planning,
+                    backed by 33 years at TruStage consulting credit union investment programs and
+                    advisors nationwide on IRA strategy, Social Security, and Medicare planning. A
+                    national speaker at industry conferences and advisor events, she launched CKH
+                    Consulting LLC in 2025 before joining ARPI to oversee the NSSA® curriculum and
+                    continuing education. Her presentations balance regulatory precision with the
+                    practical, client-ready language advisors actually need.
+                  </p>
                 </div>
               </div>
-              <div className="sp-topics-grid">
-                {SS_TOPICS.map((t, i) => (
-                  <div key={i} className="sp-topic-card sp-topic-card--green">
-                    <div className="sp-topic-num">{String(i + 1).padStart(2, '0')}</div>
+              <div className="sp-topics-block">
+                <div className="sp-topics-header sp-topics-header--green">
+                  <div className="sp-topics-speaker-badge">
+                    <div className="sp-topics-avatar sp-topics-avatar--green">CH</div>
                     <div>
-                      <h4 className="sp-topic-title">{t.title}</h4>
-                      <p className="sp-topic-desc">{t.description}</p>
+                      <div className="sp-topics-speaker-name">Cindi Hill</div>
+                      <div className="sp-topics-speaker-sub">Social Security Topics</div>
                     </div>
                   </div>
-                ))}
-                <div className="sp-topic-card sp-topic-card--green sp-topic-card--custom">
-                  <div className="sp-topic-custom-icon sp-topic-custom-icon--green">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 20h9" />
-                      <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="sp-topic-title">Want a Custom Topic?</h4>
-                    <p className="sp-topic-desc">
-                      Cindi regularly develops presentations tailored to a specific audience —
-                      from regional Social Security nuances to deep dives on the topics your
-                      members request most. If your attendees face a particular planning
-                      challenge, contact us to discuss a custom agenda built around it.
-                    </p>
-                    <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-topic-custom-link">
-                      Discuss a Custom Presentation →
-                    </a>
+                </div>
+                <div className="sp-topics-grid">
+                  {SS_TOPICS.map((t, i) => (
+                    <div key={i} className="sp-topic-card sp-topic-card--green">
+                      <div className="sp-topic-num">{String(i + 1).padStart(2, '0')}</div>
+                      <div>
+                        <h4 className="sp-topic-title">{t.title}</h4>
+                        <p className="sp-topic-desc">{t.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                  <div className="sp-topic-card sp-topic-card--green sp-topic-card--custom">
+                    <div className="sp-topic-custom-icon sp-topic-custom-icon--green">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="sp-topic-title">Want a Custom Topic?</h4>
+                      <p className="sp-topic-desc">
+                        Cindi regularly develops presentations tailored to a specific audience —
+                        from regional Social Security nuances to deep dives on the topics your
+                        members request most. If your attendees face a particular planning
+                        challenge, contact us to discuss a custom agenda built around it.
+                      </p>
+                      <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-topic-custom-link">
+                        Discuss a Custom Presentation →
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* IRMAA / Medicare Topics */}
-            <div className="sp-topics-block" id="irmaa-topics" style={{ marginTop: 64 }}>
-              <div className="sp-topics-header sp-topics-header--blue">
-                <div className="sp-topics-speaker-badge">
-                  <div className="sp-topics-avatar sp-topics-avatar--blue">TV</div>
-                  <div>
-                    <div className="sp-topics-speaker-name">Todd Valles</div>
-                    <div className="sp-topics-speaker-sub">IRMAA &amp; Medicare Topics</div>
-                  </div>
+            {/* ── Todd Valles ── */}
+            <div className="sp-speaker-block sp-speaker-block--alt" id="todd-valles">
+              <div className="sp-speaker-card sp-speaker-card--reverse">
+                <div className="sp-speaker-photo-wrap sp-speaker-photo-wrap--blue">
+                  <img
+                    src="https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/todd-valles.jpg"
+                    alt="Todd Valles — Director of IRMAA & Medicare Education"
+                    className="sp-speaker-photo"
+                  />
+                  <div className="sp-speaker-photo-fallback" aria-hidden="true">TV</div>
+                </div>
+                <div className="sp-speaker-bio">
+                  <div className="sp-speaker-specialty sp-speaker-specialty--blue">IRMAA &amp; Medicare</div>
+                  <h3 className="sp-speaker-name">Todd Valles</h3>
+                  <div className="sp-speaker-title">Director of IRMAA &amp; Medicare Education, ARPI</div>
+                  <div className="sp-speaker-creds">IRMAACP®</div>
+                  <p className="sp-speaker-body">
+                    Todd brings nearly a decade of experience as VP of Separate Account Sales at
+                    T. Rowe Price, working directly with annuity wholesalers at major carriers across
+                    the country. That front-line wholesaler experience — understanding precisely how
+                    advisors think about annuity products alongside Medicare and income planning — is
+                    the foundation of his ARPI presentations. He designs and delivers the IRMAACP™
+                    certification curriculum and presents Medicare and IRMAA strategy to wholesaler
+                    teams and advisor audiences nationwide. His sessions are known for making
+                    complex Medicare mechanics accessible and immediately actionable.
+                  </p>
                 </div>
               </div>
-              <div className="sp-topics-grid">
-                {IRMAA_TOPICS.map((t, i) => (
-                  <div key={i} className="sp-topic-card sp-topic-card--blue">
-                    <div className="sp-topic-num sp-topic-num--blue">{String(i + 1).padStart(2, '0')}</div>
+              <div className="sp-topics-block">
+                <div className="sp-topics-header sp-topics-header--blue">
+                  <div className="sp-topics-speaker-badge">
+                    <div className="sp-topics-avatar sp-topics-avatar--blue">TV</div>
                     <div>
-                      <h4 className="sp-topic-title">{t.title}</h4>
-                      <p className="sp-topic-desc">{t.description}</p>
+                      <div className="sp-topics-speaker-name">Todd Valles</div>
+                      <div className="sp-topics-speaker-sub">IRMAA &amp; Medicare Topics</div>
                     </div>
                   </div>
-                ))}
-                <div className="sp-topic-card sp-topic-card--blue sp-topic-card--custom">
-                  <div className="sp-topic-custom-icon sp-topic-custom-icon--blue">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 20h9" />
-                      <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="sp-topic-title">Want a Custom Topic?</h4>
-                    <p className="sp-topic-desc">
-                      Todd regularly builds presentations around the specific Medicare and IRMAA
-                      scenarios your audience faces — wholesaler education, firm training days,
-                      and conference tracks all call for different angles. Contact us and we'll
-                      develop a session built around your group's real planning challenges.
-                    </p>
-                    <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-topic-custom-link sp-topic-custom-link--blue">
-                      Discuss a Custom Presentation →
-                    </a>
+                </div>
+                <div className="sp-topics-grid">
+                  {IRMAA_TOPICS.map((t, i) => (
+                    <div key={i} className="sp-topic-card sp-topic-card--blue">
+                      <div className="sp-topic-num sp-topic-num--blue">{String(i + 1).padStart(2, '0')}</div>
+                      <div>
+                        <h4 className="sp-topic-title">{t.title}</h4>
+                        <p className="sp-topic-desc">{t.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                  <div className="sp-topic-card sp-topic-card--blue sp-topic-card--custom">
+                    <div className="sp-topic-custom-icon sp-topic-custom-icon--blue">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="sp-topic-title">Want a Custom Topic?</h4>
+                      <p className="sp-topic-desc">
+                        Todd regularly builds presentations around the specific Medicare and IRMAA
+                        scenarios your audience faces — wholesaler education, firm training days,
+                        and conference tracks all call for different angles. Contact us and we'll
+                        develop a session built around your group's real planning challenges.
+                      </p>
+                      <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-topic-custom-link sp-topic-custom-link--blue">
+                        Discuss a Custom Presentation →
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -367,7 +355,6 @@ export default function SpeakingPage() {
           </div>
         </section>
 
-        {/* ── Booking CTA ───────────────────────────────────────────────── */}
         <section className="sp-cta-section">
           <div className="container">
             <div className="sp-cta-inner">
@@ -386,7 +373,7 @@ export default function SpeakingPage() {
               </div>
               <p className="sp-cta-note">
                 All formats include a custom slide deck, pre-event call with event staff, and
-                post-event CE documentation if applicable. Travel billed at cost.
+                post-event CE documentation if applicable. Travel and lodging billed at cost.
               </p>
             </div>
           </div>

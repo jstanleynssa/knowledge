@@ -142,18 +142,36 @@
   color: var(--ink-mid);
 }
 
+/* ── Speaker Blocks (profile + topics grouped) ───────────────────────────── */
+.sp-speakers-section {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+}
+
+.sp-speaker-block {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.sp-speaker-block:last-child {
+  margin-bottom: 0;
+}
+
+.sp-speaker-block--alt {
+  background: var(--bg-soft);
+}
+
 /* ── Speaker Cards ────────────────────────────────────────────────────────── */
 .sp-speaker-card {
   display: grid;
   grid-template-columns: 340px 1fr;
   gap: 64px;
   align-items: start;
-  padding: 56px 0;
+  padding: 48px;
   border-bottom: 1px solid var(--border);
-}
-
-.sp-speaker-card:first-of-type {
-  border-top: 1px solid var(--border);
 }
 
 .sp-speaker-card--reverse {
@@ -519,12 +537,13 @@
   }
 
   .sp-speaker-card {
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 260px 1fr;
     gap: 40px;
+    padding: 36px;
   }
 
   .sp-speaker-card--reverse {
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: 1fr 260px;
   }
 }
 
@@ -545,11 +564,12 @@
   .sp-speaker-card,
   .sp-speaker-card--reverse {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 28px;
+    padding: 28px 20px;
   }
 
   .sp-speaker-photo-wrap {
-    max-width: 260px;
+    max-width: 220px;
   }
 
   .sp-speaker-card--reverse .sp-speaker-photo-wrap {
