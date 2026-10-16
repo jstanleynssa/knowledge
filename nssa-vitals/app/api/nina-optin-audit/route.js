@@ -10,111 +10,139 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    // 1. form_complete events — last 14 days, by day, to confirm GTM tag firing
-    const formCompleteReport = await ga4RunReport({
-      dateRanges: [{ startDate: '14daysAgo', endDate: 'today' }],
-      dimensions: [{ name: 'eventName' }, { name: 'date' }],
+    // 1. ALL events (last 7d) — find actual form event names in use
+    const allEventsReport = await ga4RunReport({
+      dateRanges: [{ startDate: '7daysAgo', endDate: 'today' }],
+      dimensions: [{ name: 'eventName' }],
       metrics: [{ name: 'eventCount' }],
-      dimensionFilter: {
-        filter: {
-          fieldName: 'eventName',
-          stringFilter: { matchType: 'EXACT', value: 'form_complete' },
-        },
-      },
-      orderBys: [{ dimension: { dimensionName: 'date' } }],
+      orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
+      limit: 50,
     });
 
-    const formByDay = {};
-    for (const row of formCompleteReport.rows ?? []) {
-      const date = row.dimensionValues[1].value;
-      formByDay[date] = (formByDay[date] || 0) + parseInt(row.metricValues[0].value, 10);
-    }
-    const formTotal14d = Object.values(formByDay).reduce((a, b) => a + b, 0);
+    const allEvents = (allEventsReport.rows ?? []).map(row => ({
+      event: row.dimensionValues[0].value,
+      count: parseInt(row.metricValues[0].value, 10),
+    }));
 
-    // 2. /opt-in-10-mistakes — sessions + users by deviceCategory, last 7d
-    const deviceReport = await ga4RunReport({
+    // 2. Form-related events specifically (broader search)
+    const formEvents = allEvents.filter(e =>
+      e.event.toLowerCase().includes('form') ||
+      e.event.toLowerCase().includes('submit') ||
+      e.event.toLowerCase().includes('lead') ||
+      e.event.toLowerCase().includes('optin') ||
+      e.event.toLowerCase().includes('opt_in') ||
+      e.event.toLowerCase().includes('signup') ||
+      e.event.toLowerCase().includes('sign_up') ||
+      e.event.toLowerCase().includes('complete') ||
+      e.event.toLowerCase().includes('conversion') ||
+      e.event.toLowerCase().includes('download')
+    );
+
+    // 3. Top pages — last 7d (find actual opt-in page path)
+    const topPagesReport = await ga4RunReport({
       dateRanges: [{ startDate: '7daysAgo', endDate: 'today' }],
+      dimensions: [{ name: 'pagePath' }],
+      metrics: [{ name: 'sessions' }, { name: 'activeUsers' }],
+      orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+      limit: 30,
+    });
+
+    const topPages = (topPagesReport.rows ?? []).map(row => ({
+      path: row.dimensionValues[0].value,
+      sessions: parseInt(row.metricValues[0].value, 10),
+      users: parseInt(row.metricValues[1].value, 10),
+    }));
+
+    // 4. Pages matching "opt" in last 7d
+    const optinPages = topPages.filter(p =>
+      p.path.toLowerCase().includes('opt') ||
+      p.path.toLowerCase().includes('mistake') ||
+      p.path.toLowerCase().includes('thank') ||
+      p.path.toLowerCase().includes('download')
+    );
+
+    // 5. Opt-in page sessions by device — last 28d (broader window like original analysis)
+    const device28dReport = await ga4RunReport({
+      dateRanges: [{ startDate: '28daysAgo', endDate: 'today' }],
       dimensions: [{ name: 'deviceCategory' }, { name: 'pagePath' }],
       metrics: [{ name: 'sessions' }, { name: 'activeUsers' }],
       dimensionFilter: {
         filter: {
           fieldName: 'pagePath',
-          stringFilter: { matchType: 'BEGINS_WITH', value: '/opt-in-10-mistakes' },
+          stringFilter: { matchType: 'BEGINS_WITH', value: '/opt-in' },
         },
       },
+      orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
     });
 
-    const deviceData = {};
-    for (const row of deviceReport.rows ?? []) {
+    const device28d = {};
+    for (const row of device28dReport.rows ?? []) {
       const device = row.dimensionValues[0].value;
+      const path = row.dimensionValues[1].value;
       const sessions = parseInt(row.metricValues[0].value, 10);
       const users = parseInt(row.metricValues[1].value, 10);
-      if (!deviceData[device]) deviceData[device] = { sessions: 0, users: 0 };
-      deviceData[device].sessions += sessions;
-      deviceData[device].users += users;
+      const key = `${device}|${path}`;
+      device28d[key] = { device, path, sessions, users };
     }
 
-    // 3. form_complete conversions by deviceCategory on /opt-in-10-mistakes, last 7d
-    const convReport = await ga4RunReport({
-      dateRanges: [{ startDate: '7daysAgo', endDate: 'today' }],
-      dimensions: [{ name: 'deviceCategory' }, { name: 'pagePath' }],
+    // 6. Sitewide form_complete, generate_lead, and submit events — last 14d by day
+    const formCompleteReport = await ga4RunReport({
+      dateRanges: [{ startDate: '14daysAgo', endDate: 'today' }],
+      dimensions: [{ name: 'eventName' }, { name: 'date' }],
       metrics: [{ name: 'eventCount' }],
       dimensionFilter: {
-        andGroup: {
+        orGroup: {
           expressions: [
-            {
-              filter: {
-                fieldName: 'eventName',
-                stringFilter: { matchType: 'EXACT', value: 'form_complete' },
-              },
-            },
-            {
-              filter: {
-                fieldName: 'pagePath',
-                stringFilter: { matchType: 'BEGINS_WITH', value: '/opt-in-10-mistakes' },
-              },
-            },
+            { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'form_complete' } } },
+            { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'generate_lead' } } },
+            { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'form_submit' } } },
+            { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'advisor_download' } } },
+          ],
+        },
+      },
+      orderBys: [{ dimension: { dimensionName: 'date' } }],
+    });
+
+    const formByDayAndEvent = {};
+    for (const row of formCompleteReport.rows ?? []) {
+      const event = row.dimensionValues[0].value;
+      const date = row.dimensionValues[1].value;
+      const count = parseInt(row.metricValues[0].value, 10);
+      if (!formByDayAndEvent[event]) formByDayAndEvent[event] = {};
+      formByDayAndEvent[event][date] = count;
+    }
+
+    // 7. Device split for any form_complete / generate_lead (sitewide, last 7d)
+    const deviceConvReport = await ga4RunReport({
+      dateRanges: [{ startDate: '7daysAgo', endDate: 'today' }],
+      dimensions: [{ name: 'deviceCategory' }],
+      metrics: [{ name: 'eventCount' }],
+      dimensionFilter: {
+        orGroup: {
+          expressions: [
+            { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'form_complete' } } },
+            { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'generate_lead' } } },
+            { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'form_submit' } } },
+            { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'advisor_download' } } },
           ],
         },
       },
     });
 
-    // Note: GA4 page-scoped event counts are best-effort (session-scoped events
-    // may not perfectly align with landing page, but form_complete fires on
-    // thank-you redirect so the path filter may not apply; include unfiltered too.
-    const convByDevice = {};
-    for (const row of convReport.rows ?? []) {
-      const device = row.dimensionValues[0].value;
-      const count = parseInt(row.metricValues[0].value, 10);
-      convByDevice[device] = (convByDevice[device] || 0) + count;
-    }
-
-    // 4. Unfiltered form_complete by device (last 7d) — catches thank-you page path
-    const convUnfilteredReport = await ga4RunReport({
-      dateRanges: [{ startDate: '7daysAgo', endDate: 'today' }],
-      dimensions: [{ name: 'deviceCategory' }],
-      metrics: [{ name: 'eventCount' }],
-      dimensionFilter: {
-        filter: {
-          fieldName: 'eventName',
-          stringFilter: { matchType: 'EXACT', value: 'form_complete' },
-        },
-      },
-    });
-
-    const convUnfiltered = {};
-    for (const row of convUnfilteredReport.rows ?? []) {
-      const device = row.dimensionValues[0].value;
-      const count = parseInt(row.metricValues[0].value, 10);
-      convUnfiltered[device] = count;
+    const deviceConv = {};
+    for (const row of deviceConvReport.rows ?? []) {
+      deviceConv[row.dimensionValues[0].value] = parseInt(row.metricValues[0].value, 10);
     }
 
     return NextResponse.json({
       ok: true,
-      form_complete_14d: { total: formTotal14d, byDay: formByDay },
-      optin_sessions_7d: deviceData,
-      form_complete_optin_7d: convByDevice,
-      form_complete_sitewide_7d: convUnfiltered,
+      allEvents_top50_7d: allEvents,
+      formRelatedEvents_7d: formEvents,
+      optinRelatedPages_7d: optinPages,
+      topPages_7d: topPages.slice(0, 15),
+      device28d_optin: Object.values(device28d),
+      formEventsByDayAndName_14d: formByDayAndEvent,
+      deviceConversions_7d: deviceConv,
     });
   } catch (err) {
     return NextResponse.json({ ok: false, error: err.message, stack: err.stack?.slice(0, 500) }, { status: 500 });
