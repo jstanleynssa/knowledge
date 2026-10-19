@@ -65,7 +65,7 @@ const FORMATS = [
         <path d="M16 3.13a4 4 0 010 7.75" />
       </svg>
     ),
-    price: '$4,000',
+    price: '$3,000',
     travel: '+ Travel and Lodging',
     description: 'Focused, interactive sessions for smaller audiences. Deeper dives into specific topics with Q&A and real-world case discussion — ideal for attendees who want to walk away with actionable guidance.',
     ideal: 'Conference tracks, regional meetings, study groups, broker-dealer events',
