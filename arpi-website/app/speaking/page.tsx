@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 export const metadata: Metadata = {
   title: 'Speaking Engagements | ARPI',
   description:
-    'Book Cindi Hill, Todd Valles, or CiCi Reidy for your next conference, breakout session, or advisor seminar. Expert-level presentations on Social Security, IRMAA, Medicare, and retirement education.','
+    'Book Cindi Hill, Todd Valles, or CiCi Reidy for your next conference, breakout session, or advisor seminar. Expert-level presentations on Social Security, IRMAA, Medicare, and retirement education.',
   keywords: [
     'financial advisor speaker',
     'Social Security speaker',
