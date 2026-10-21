@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 export const metadata: Metadata = {
   title: 'Speaking Engagements | ARPI',
   description:
-    'Book Cindi Hill or Todd Valles for your next conference, breakout session, or advisor seminar. Expert-level presentations on Social Security strategy, IRMAA, and Medicare planning.',
+    'Book Cindi Hill, Todd Valles, or CiCi Reidy for your next conference, breakout session, or advisor seminar. Expert-level presentations on Social Security, IRMAA, Medicare, and retirement education.','
   keywords: [
     'financial advisor speaker',
     'Social Security speaker',
@@ -17,6 +17,10 @@ export const metadata: Metadata = {
     'Todd Valles speaker',
     'ARPI speaking engagements',
     'conference speaker Social Security',
+    'CiCi Reidy speaker',
+    'retirement literacy speaker',
+    'end-of-life planning speaker',
+    'CELP speaker',
   ],
   alternates: { canonical: 'https://arpinstitute.com/speaking' },
   openGraph: {
@@ -24,7 +28,7 @@ export const metadata: Metadata = {
     siteName: 'Advanced Retirement Planning Institute',
     title: 'Speaking Engagements | ARPI',
     description:
-      'Book Cindi Hill or Todd Valles for your next conference, breakout session, or advisor seminar.',
+      'Book Cindi Hill, Todd Valles, or CiCi Reidy for your next conference, breakout session, or advisor seminar.',
     url: 'https://arpinstitute.com/speaking',
     images: [{ url: 'https://arpinstitute.com/assets/arpi-logo-new.png', width: 1200, height: 630, alt: 'ARPI Speaking Engagements' }],
   },
@@ -32,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Speaking Engagements | ARPI',
     description:
-      'Book Cindi Hill or Todd Valles for your next conference, breakout session, or advisor seminar.',
+      'Book Cindi Hill, Todd Valles, or CiCi Reidy for your next conference, breakout session, or advisor seminar.',
     images: ['https://arpinstitute.com/assets/arpi-logo-new.png'],
   },
   robots: { index: true, follow: true },
@@ -112,6 +116,35 @@ const SS_TOPICS = [
   },
 ]
 
+const CELP_TOPICS: Array<{ title: string; description: string; keynote?: boolean }> = [
+  {
+    title: 'Retirement Illiteracy: America\'s Quiet Crisis',
+    description:
+      'Americans spend decades working toward retirement, yet most can\'t answer basic questions about how it actually works. U.S. adults correctly answered only 37% of retirement questions on the TIAA Institute–GFLEC Index, and only 23% understood their likelihood of needing long-term care. CiCi explains why this is a crisis hiding in plain sight, who pays for it, and why credentialed education is the most powerful solution.',
+  },
+  {
+    title: 'The Conversation No One Wants to Have',
+    description:
+      'End-of-life planning is one of the most loving things a person can do for their family — and one of the things most often put off. More than half of American adults have no will or trust, and many families only discover what\'s missing in the middle of a crisis. CiCi reframes end-of-life planning as an act of care instead of fear, showing how preparation protects dignity, relationships, and legacy.',
+  },
+  {
+    title: 'Human Trust in an AI World',
+    description:
+      'Anyone can get a retirement answer from a chatbot in seconds. Getting the right answer for your own life is a different matter. CiCi examines what\'s changing as AI enters financial decisions — and what isn\'t. People still need someone accountable, knowledgeable, and human at the moments that matter most. A timely look at why verified human expertise is becoming the real competitive advantage.',
+  },
+  {
+    title: 'Financial Wellbeing Is a Workforce Strategy',
+    description:
+      '28% of U.S. adults are certain they couldn\'t cover a $2,000 emergency within a month — and that pressure shows up in focus, retention, and morale at work. Drawing on two decades in workforce development, CiCi makes the case that retirement and financial education isn\'t a perk. It\'s a direct investment in a more stable, loyal, and productive workforce.',
+  },
+  {
+    title: 'Doing Well by Doing Right',
+    description:
+      'The most durable careers in financial services are built on doing what\'s right for people. CiCi challenges the idea that purpose and profit pull in opposite directions, showing how education, credentials, and integrity become the foundation of a practice that grows through trust, referrals, and reputation. For professionals who got into this work to help people — this talk is a reminder of why.',
+    keynote: true,
+  },
+]
+
 const IRMAA_TOPICS = [
   {
     title: 'IRMAA Avoidance Strategies',
@@ -156,8 +189,8 @@ export default function SpeakingPage() {
               <h1>Bring ARPI's Expertise<br />to Your Next Event</h1>
               <p className="sp-hero-sub">
                 ARPI's faculty presents to thousands of financial professionals every year — at
-                national conferences, regional summits, and advisor training events. Book Cindi Hill
-                or Todd Valles to deliver a presentation your attendees will reference for years.
+                national conferences, regional summits, and advisor training events. Book Cindi Hill,
+                Todd Valles, or CiCi Reidy to deliver a presentation your attendees will reference for years.
               </p>
               <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-hero-cta">
                 Inquire About Booking
@@ -344,6 +377,78 @@ export default function SpeakingPage() {
                         develop a session built around your group's real planning challenges.
                       </p>
                       <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-topic-custom-link sp-topic-custom-link--blue">
+                        Discuss a Custom Presentation →
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ── CiCi Reidy ── */}
+            <div className="sp-speaker-block" id="cici-reidy">
+              <div className="sp-speaker-card">
+                <div className="sp-speaker-photo-wrap sp-speaker-photo-wrap--celp">
+                  <img
+                    src="https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/cici-reidy.jpg"
+                    alt="CiCi Reidy — Chief Growth &amp; Partnerships Officer"
+                    className="sp-speaker-photo"
+                  />
+                  <div className="sp-speaker-photo-fallback" aria-hidden="true">CR</div>
+                </div>
+                <div className="sp-speaker-bio">
+                  <div className="sp-speaker-specialty sp-speaker-specialty--celp">Growth &amp; Partnerships</div>
+                  <h3 className="sp-speaker-name">CiCi Reidy</h3>
+                  <div className="sp-speaker-title">Chief Growth &amp; Partnerships Officer, ARPI</div>
+                  <div className="sp-speaker-creds">CELP®</div>
+                  <p className="sp-speaker-body">
+                    CiCi Reidy believes the most expensive thing in retirement isn't a bad investment — it's
+                    what people never knew to ask. With more than 20 years as an executive in higher education
+                    and workforce development, she has led campuses, built academies, and designed programs
+                    that turn complex systems into clear paths people can follow. As Chief Growth &amp;
+                    Partnerships Officer at ARPI, she builds partnerships that bring retirement and end-of-life
+                    planning education to the professionals, employers, and communities who need it most.
+                    Audiences come away with urgency, clarity, and a reason to act.
+                  </p>
+                </div>
+              </div>
+              <div className="sp-topics-block">
+                <div className="sp-topics-header sp-topics-header--celp">
+                  <div className="sp-topics-speaker-badge">
+                    <div className="sp-topics-avatar sp-topics-avatar--celp">CR</div>
+                    <div>
+                      <div className="sp-topics-speaker-name">CiCi Reidy</div>
+                      <div className="sp-topics-speaker-sub">Retirement, End-of-Life &amp; Workforce Topics</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="sp-topics-grid">
+                  {CELP_TOPICS.map((t, i) => (
+                    <div key={i} className="sp-topic-card sp-topic-card--celp">
+                      <div className="sp-topic-num sp-topic-num--celp">{String(i + 1).padStart(2, '0')}</div>
+                      <div>
+                        {t.keynote && <div className="sp-topic-keynote-badge">Signature Keynote</div>}
+                        <h4 className="sp-topic-title">{t.title}</h4>
+                        <p className="sp-topic-desc">{t.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                  <div className="sp-topic-card sp-topic-card--celp sp-topic-card--custom">
+                    <div className="sp-topic-custom-icon sp-topic-custom-icon--celp">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="sp-topic-title">Want a Custom Topic?</h4>
+                      <p className="sp-topic-desc">
+                        CiCi regularly tailors presentations for specific audiences — from corporate
+                        wellness programs to industry conferences and advisor training days. If your
+                        event has a particular angle on retirement literacy, workforce strategy, or
+                        end-of-life planning, contact us to design a session built around it.
+                      </p>
+                      <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-topic-custom-link sp-topic-custom-link--celp">
                         Discuss a Custom Presentation →
                       </a>
                     </div>

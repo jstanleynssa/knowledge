@@ -449,6 +449,59 @@
   line-height: 1.7;
 }
 
+/* ── CELP / CiCi Reidy color variants ───────────────────────────────────── */
+.sp-speaker-photo-wrap--celp {
+  background: #276f46;
+}
+
+.sp-speaker-specialty--celp {
+  background: #e8f4ed;
+  color: #276f46;
+}
+
+.sp-topics-header--celp {
+  background: #e8f4ed;
+}
+
+.sp-topics-avatar--celp {
+  background: #276f46;
+}
+
+.sp-topic-card--celp:hover {
+  background: #f4faf6;
+}
+
+.sp-topic-custom-icon--celp {
+  background: #e8f4ed;
+  color: #276f46;
+}
+
+.sp-topic-custom-link--celp {
+  color: #276f46;
+}
+
+.sp-topic-custom-link--celp:hover {
+  color: #139a4d;
+}
+
+.sp-topic-num--celp {
+  color: #7dbd98;
+}
+
+.sp-topic-keynote-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #276f46;
+  background: #e8f4ed;
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+}
+
 /* ── Booking CTA ──────────────────────────────────────────────────────────── */
 .sp-cta-section {
   background: var(--green-900);
