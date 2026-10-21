@@ -1,0 +1,93 @@
+/* ─── About Page ─────────────────────────────── */
+
+/* ─── History Timeline ──────────────────────── */
+.history-milestone {
+  display: flex;
+  gap: 32px;
+  position: relative;
+}
+.history-year-col {
+  width: 96px;
+  min-width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+.history-content-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 28px 32px;
+  flex: 1;
+}
+.about-mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.about-featured-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.about-team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.about-team-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.about-founders-note {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+@media (max-width: 480px) {
+  .history-milestone {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .history-year-col {
+    flex-direction: row;
+    width: auto;
+    min-width: auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .history-content-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-mission-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .about-featured-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px 24px;
+  }
+  .about-team-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-team-card {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .about-founders-note {
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+  }
+}
+
