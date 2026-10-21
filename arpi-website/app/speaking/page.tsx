@@ -397,7 +397,7 @@ export default function SpeakingPage() {
                   <div className="sp-speaker-photo-fallback" aria-hidden="true">CR</div>
                 </div>
                 <div className="sp-speaker-bio">
-                  <div className="sp-speaker-specialty sp-speaker-specialty--celp">Growth &amp; Partnerships</div>
+                  <div className="sp-speaker-specialty sp-speaker-specialty--celp">Retirement &amp; End of Life</div>
                   <h3 className="sp-speaker-name">CiCi Reidy</h3>
                   <div className="sp-speaker-title">Chief Growth &amp; Partnerships Officer, ARPI</div>
                   <div className="sp-speaker-creds">CELP®</div>
