@@ -588,7 +588,6 @@ export default function SpeakingPage() {
                 post-event CE documentation if applicable. Travel and lodging billed at cost.
               </p>
             </div>
-            </div>
           </div>
         </section>
 
