@@ -88,6 +88,51 @@ const FORMATS = [
   },
 ]
 
+const SPEAKER_PREVIEWS = [
+  {
+    name: 'Cindi Hill',
+    title: 'Director of Social Security Education, ARPI',
+    creds: 'CFP® · NSSA®',
+    photo: 'https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/cindi-hill.jpg',
+    initials: 'CH',
+    href: '#cindi-hill',
+    color: 'green',
+    specialty: 'Social Security',
+    highlights: [
+      'Social Security Benefit Optimization',
+      'Spousal & Survivor Benefit Strategies',
+    ],
+  },
+  {
+    name: 'Todd Valles',
+    title: 'Director of IRMAA & Medicare Education, ARPI',
+    creds: 'IRMAACP®',
+    photo: 'https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/todd-valles.jpg',
+    initials: 'TV',
+    href: '#todd-valles',
+    color: 'blue',
+    specialty: 'IRMAA & Medicare',
+    highlights: [
+      'IRMAA Avoidance Strategies',
+      'Transitioning to Medicare: Avoiding the Costly Gaps',
+    ],
+  },
+  {
+    name: 'CiCi Reidy',
+    title: 'Chief Growth & Partnerships Officer, ARPI',
+    creds: 'CELP®',
+    photo: 'https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/cici-reidy.jpg',
+    initials: 'CR',
+    href: '#cici-reidy',
+    color: 'celp',
+    specialty: 'Retirement & End of Life',
+    highlights: [
+      'Retirement Illiteracy: America\'s Quiet Crisis',
+      'Financial Wellbeing Is a Workforce Strategy',
+    ],
+  },
+]
+
 const SS_TOPICS = [
   {
     title: 'Social Security Benefit Optimization',
@@ -199,6 +244,41 @@ export default function SpeakingPage() {
           </div>
         </section>
 
+        {/* ── Speaker Preview Grid ─────────────────────────────────────── */}
+        <section className="sp-section sp-preview-section">
+          <div className="container">
+            <div className="sp-section-header" style={{ marginBottom: 48 }}>
+              <div className="section-eyebrow">Our Faculty</div>
+              <h2 className="section-title">Three Specialists. One Institute.</h2>
+              <p className="section-sub" style={{ margin: '16px auto 0' }}>
+                Click any speaker to jump to their full profile and topic list.
+              </p>
+            </div>
+            <div className="sp-preview-grid">
+              {SPEAKER_PREVIEWS.map((s) => (
+                <div key={s.name} className="sp-preview-card">
+                  <div className={`sp-preview-photo-wrap sp-preview-photo-wrap--${s.color}`}>
+                    <img src={s.photo} alt={s.name} className="sp-preview-photo" />
+                    <div className="sp-preview-fallback" aria-hidden="true">{s.initials}</div>
+                  </div>
+                  <div className={`sp-preview-specialty sp-preview-specialty--${s.color}`}>{s.specialty}</div>
+                  <div className="sp-preview-name">{s.name}</div>
+                  <div className="sp-preview-title">{s.title}</div>
+                  <div className="sp-preview-creds">{s.creds}</div>
+                  <ul className="sp-preview-highlights">
+                    {s.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                  <a href={s.href} className={`sp-preview-link sp-preview-link--${s.color}`}>
+                    Full profile &amp; topics →
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ── Engagement Formats ────────────────────────────────────────── */}
         <section className="sp-section" style={{ background: 'var(--bg-soft)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
           <div className="container">
@@ -267,6 +347,9 @@ export default function SpeakingPage() {
                     continuing education. Her presentations balance regulatory precision with the
                     practical, client-ready language advisors actually need.
                   </p>
+                  <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-speaker-book-btn">
+                    Request Booking
+                  </a>
                 </div>
               </div>
               <div className="sp-topics-block">
@@ -339,6 +422,9 @@ export default function SpeakingPage() {
                     teams and advisor audiences nationwide. His sessions are known for making
                     complex Medicare mechanics accessible and immediately actionable.
                   </p>
+                  <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-speaker-book-btn">
+                    Request Booking
+                  </a>
                 </div>
               </div>
               <div className="sp-topics-block">
@@ -410,6 +496,9 @@ export default function SpeakingPage() {
                     planning education to the professionals, employers, and communities who need it most.
                     Audiences come away with urgency, clarity, and a reason to act.
                   </p>
+                  <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-speaker-book-btn">
+                    Request Booking
+                  </a>
                 </div>
               </div>
               <div className="sp-topics-block">
@@ -462,6 +551,24 @@ export default function SpeakingPage() {
 
         <section className="sp-cta-section">
           <div className="container">
+            <div className="sp-cta-formats-header">
+              <div className="section-eyebrow" style={{ color: 'rgba(255,255,255,0.5)' }}>Engagement Formats</div>
+              <h2 className="sp-cta-formats-title">Choose Your Format</h2>
+            </div>
+            <div className="sp-cta-format-grid">
+              {FORMATS.map((f) => (
+                <div key={f.label} className="sp-cta-format-card">
+                  <div className="sp-cta-format-icon">{f.icon}</div>
+                  <div className="sp-cta-format-label">{f.label}</div>
+                  <div className="sp-cta-format-price">
+                    {f.price}
+                    <span className="sp-cta-format-travel">{f.travel}</span>
+                  </div>
+                  <p className="sp-cta-format-desc">{f.description}</p>
+                </div>
+              ))}
+            </div>
+            <div className="sp-cta-divider" />
             <div className="sp-cta-inner">
               <h2 className="sp-cta-heading">Ready to Book?</h2>
               <p className="sp-cta-sub">
@@ -480,6 +587,7 @@ export default function SpeakingPage() {
                 All formats include a custom slide deck, pre-event call with event staff, and
                 post-event CE documentation if applicable. Travel and lodging billed at cost.
               </p>
+            </div>
             </div>
           </div>
         </section>

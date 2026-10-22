@@ -449,6 +449,253 @@
   line-height: 1.7;
 }
 
+/* ── Speaker Preview Grid ─────────────────────────────────────────── */
+.sp-preview-section {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.sp-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.sp-preview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 40px 32px 36px;
+  gap: 8px;
+  transition: box-shadow 0.15s;
+}
+
+.sp-preview-card:hover {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+
+.sp-preview-photo-wrap {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.sp-preview-photo-wrap--green { background: var(--blue-dark); }
+.sp-preview-photo-wrap--blue  { background: var(--red-dark); }
+.sp-preview-photo-wrap--celp  { background: #276f46; }
+
+.sp-preview-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 1;
+}
+
+.sp-preview-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  z-index: 0;
+}
+
+.sp-preview-specialty {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+
+.sp-preview-specialty--green { background: var(--blue-xlight); color: var(--blue-dark); }
+.sp-preview-specialty--blue  { background: var(--red-xlight);  color: var(--red-dark); }
+.sp-preview-specialty--celp  { background: #e8f4ed; color: #276f46; }
+
+.sp-preview-name {
+  font-family: var(--font-merriweather), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.sp-preview-title {
+  font-size: 0.78rem;
+  color: var(--ink-light);
+  line-height: 1.5;
+}
+
+.sp-preview-creds {
+  font-size: 0.75rem;
+  color: var(--ink-light);
+  letter-spacing: 0.02em;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+  margin: 4px 0 8px;
+}
+
+.sp-preview-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+}
+
+.sp-preview-highlights li {
+  font-size: 0.8rem;
+  color: var(--ink-mid);
+  line-height: 1.45;
+  padding-left: 16px;
+  position: relative;
+}
+
+.sp-preview-highlights li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--green-mid);
+  font-size: 0.75rem;
+}
+
+.sp-preview-link {
+  margin-top: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.sp-preview-link--green { color: var(--blue-dark); }
+.sp-preview-link--green:hover { color: var(--blue-mid); }
+.sp-preview-link--blue  { color: var(--red-dark); }
+.sp-preview-link--blue:hover  { color: var(--red-mid); }
+.sp-preview-link--celp  { color: #276f46; }
+.sp-preview-link--celp:hover  { color: #139a4d; }
+
+/* ── Request Booking Button ───────────────────────────────────── */
+.sp-speaker-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green-mid);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 10px 22px;
+  border-radius: 4px;
+  margin-top: 20px;
+  transition: background 0.15s, transform 0.12s;
+  align-self: flex-start;
+}
+
+.sp-speaker-book-btn:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+/* ── CTA Section — Format Grid ───────────────────────────────── */
+.sp-cta-formats-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.sp-cta-formats-title {
+  font-family: var(--font-merriweather), Georgia, serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  color: #fff;
+  margin-top: 8px;
+}
+
+.sp-cta-format-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 56px;
+}
+
+.sp-cta-format-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 6px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.sp-cta-format-card:hover {
+  background: rgba(255,255,255,0.11);
+}
+
+.sp-cta-format-icon {
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 4px;
+}
+
+.sp-cta-format-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+.sp-cta-format-price {
+  font-family: var(--font-merriweather), Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sp-cta-format-travel {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.45);
+}
+
+.sp-cta-format-desc {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.65;
+  margin-top: 4px;
+}
+
+.sp-cta-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin-bottom: 56px;
+}
+
 /* ── CELP / CiCi Reidy color variants ───────────────────────────────────── */
 .sp-speaker-photo-wrap--celp {
   background: #276f46;
@@ -579,6 +826,16 @@
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
+  .sp-cta-format-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sp-cta-format-grid > :last-child {
+    grid-column: 1 / -1;
+    max-width: 480px;
+    justify-self: center;
+  }
+
   .sp-format-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -601,6 +858,21 @@
 }
 
 @media (max-width: 768px) {
+  .sp-preview-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .sp-cta-format-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-cta-format-grid > :last-child {
+    max-width: 100%;
+    justify-self: auto;
+  }
+
   .sp-hero { padding: 60px 0 72px; }
 
   .sp-section { padding: 64px 0; }
