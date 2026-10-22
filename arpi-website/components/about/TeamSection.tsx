@@ -13,12 +13,14 @@ const team = [
     name: 'Todd Valles',
     title: 'Director of IRMAA & Medicare Education',
     initials: 'TV',
+    photo: `${P}/todd-valles.jpg`,
     bio: 'Todd brings nearly a decade of experience as VP of Separate Account Sales at T. Rowe Price, working directly with annuity wholesalers at major carriers across the country. That front-line wholesaler experience — understanding precisely how advisors think about annuity products alongside Medicare and income planning — is what he brings to the IRMAACP™ curriculum at ARPI, where he designs and delivers the certification course and presents Medicare and Social Security strategy to wholesaler teams and advisor audiences nationwide.',
   },
   {
     name: 'Cindi Hill',
     title: 'Director of Social Security Education',
     initials: 'CH',
+    photo: `${P}/cindi-hill.jpg`,
     bio: 'Cindi holds one of the deeper credential stacks in retirement planning — CFP®, ChFC®, RICP®, CRPC®, ABFP®, and NSSA® — backed by 33 years at TruStage consulting credit union investment programs and advisors nationwide on IRA strategy, Social Security, and Medicare planning. A national speaker at industry conferences and advisor events, she launched CKH Consulting LLC in 2025 before joining ARPI to oversee the NSSA® curriculum and continuing education.'
   },
   {
