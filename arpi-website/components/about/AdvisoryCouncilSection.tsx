@@ -36,6 +36,12 @@ const council = [
     bio: 'Laurie Baughman brings journalism, marketing, advisor recruiting, and wealth management experience to her advisory role. A University of Missouri–Columbia graduate in Journalism, she began her career in public relations and advertising before moving into financial services, where she has worked across marketing, recruiting, and wealth management. She collaborates with the Sea Captain Performance team to develop leadership and educational content for financial professionals and emerging leaders. She is based in St. Louis, Missouri.',
   },
   {
+    name: 'Jennifer Surmacz',
+    title: 'ARPI Estate Planning Counsel',
+    initials: 'JS',
+    bio: 'Jennifer Surmacz is an estate planning attorney and the founder of Posterity Legal Services, a firm she built after years of general practice and federal litigation. Licensed across four states, she brings a practitioner\'s perspective on the legal structures that protect family wealth — wills, trusts, healthcare directives, and the funding steps that most plans skip entirely. She developed proprietary estate planning software to close that gap and trains financial professionals on how legal documents and financial strategies work in concert. She is a national champion in Tae Kwon Do.',
+  },
+  {
     name: 'Tyrone Clark',
     title: 'Founder, Brokers\' Choice of America',
     initials: 'TC',
