@@ -598,9 +598,6 @@ export default async function SpeakingPage({
               </div>
             </div>
 
-          </div>
-        </section>
-
             {/* ── Jennifer Surmacz ── */}
             <div className="sp-speaker-block sp-speaker-block--alt" id="jennifer-surmacz">
               <div className="sp-speaker-card sp-speaker-card--reverse">
