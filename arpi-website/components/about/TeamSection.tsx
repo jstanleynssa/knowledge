@@ -1,8 +1,11 @@
+const P = 'https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/team'
+
 const team = [
   {
     name: 'Jason Stanley',
     title: 'Managing Director',
     initials: 'JS',
+    photo: `${P}/jason-stanley.jpg`,
     bio: 'Jason is a business development and strategy leader whose work has consistently lived at the intersection of technology, brand, and marketing. His background spans creative direction, agency leadership, digital transformation, and CMO work — always with the same focus: building the systems, platforms, and infrastructure that let organizations grow with intention. He completed AI and business strategy coursework at MIT Sloan School of Management in 2023, work that now informs how he thinks about the role of artificial intelligence in modern business development and member experience. At ARPI, he leads strategy, technology, marketing, and member experience — designing the growth and operational frameworks that are expanding the reach of professional certification in retirement income planning.',
     featured: true,
   },
@@ -22,27 +25,50 @@ const team = [
     name: 'CiCi Reidy',
     title: 'Director of Institutional Partnerships',
     initials: 'CR',
+    photo: `${P}/cici-reidy.jpg`,
     bio: 'With 25 years spanning higher education, workforce development, and technology, CiCi specializes in building the partnerships and revenue structures that move organizations into new markets. A former Kaplan executive turned fractional VP through Reidy & Associates LLC, she chairs two national education-access committees and has led ventures into institutional and government markets. At ARPI, she leads institutional partnership development and strategic growth.',
   },
   {
     name: 'Richard Capezzali',
     title: 'Strategic Advisor',
     initials: 'RC',
+    photo: `${P}/richard-capezzali.jpg`,
     bio: 'Richard brings a 50-year track record of building, scaling, and exiting education and healthcare companies. He founded the National Institute for Paralegal Arts and Sciences, sold it to Kaplan Inc., and helped grow Kaplan University into one of the largest online higher-education institutions in the US as SVP of Marketing and Sales. He founded Education Connection, co-founded Revolve Capital (managing $100M+ in mortgage notes annually), and served on the board of Digital Media Solutions through its 2020 NYSE listing.',
   },
   {
     name: 'Marc Kiner',
     title: 'NSSA® Co-Founder',
     initials: 'MK',
+    photo: `${P}/marc-kiner.jpg`,
     bio: 'Marc is a licensed CPA with over 40 years of experience and advanced degrees in Accounting, Finance, and Tax from the University of Cincinnati. Since 2010 he has run a Social Security consulting and education practice focused on helping individuals maximize their benefits and training advisors across the country to do the same. He co-founded the NSSA® program in 2013 and has served as course developer and instructor ever since — building the curriculum around the intersection of tax strategy and Social Security planning that most credential programs never address.',
   },
   {
     name: 'Jim Blair',
     title: 'NSSA® Co-Founder',
     initials: 'JB',
+    photo: `${P}/jim-blair.jpg`,
     bio: 'Jim brought 34½ years inside the Social Security Administration to the founding of NSSA®. His SSA career began as a Service Representative, progressed through Claims Representative and Operations Supervisor, and culminated as District Manager of the Piqua, Ohio office — one of the few practitioners who has sat on both sides of every Social Security decision. He holds a BS in Administrative Management from the University of Cincinnati. Jim co-founded the NSSA® program in 2013 to give financial advisors the ground-level regulatory fluency he earned across nearly four decades at the agency.',
   },
 ]
+
+function Avatar({ photo, initials, size, fontSize, bg = 'var(--green-dark)' }: {
+  photo?: string; initials: string; size: number; fontSize: string; bg?: string
+}) {
+  return (
+    <div style={{
+      width: size, height: size, borderRadius: '50%', overflow: 'hidden',
+      position: 'relative', flexShrink: 0, background: photo ? 'transparent' : bg,
+    }}>
+      {photo ? (
+        <img src={photo} alt={initials} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }} />
+      ) : (
+        <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize, fontWeight: 700, color: '#fff', background: bg }}>
+          {initials}
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function TeamSection() {
   return (
@@ -59,42 +85,15 @@ export default function TeamSection() {
 
         {/* Featured member */}
         <div className="about-featured-card" style={{
-          background: 'var(--bg-soft)',
-          border: '1px solid var(--border)',
-          borderRadius: 6,
-          padding: '40px 48px',
-          marginBottom: 24,
+          background: 'var(--bg-soft)', border: '1px solid var(--border)', borderRadius: 6, padding: '40px 48px', marginBottom: 24,
         }}>
-          <div style={{
-            width: 80,
-            height: 80,
-            borderRadius: '50%',
-            background: 'var(--green-dark)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '1.4rem',
-            fontWeight: 700,
-            color: '#fff',
-            flexShrink: 0,
-          }}>JS</div>
+          <Avatar photo={team[0].photo} initials={team[0].initials} size={100} fontSize="1.6rem" />
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
               <h3 style={{ fontFamily: 'var(--font-merriweather), Georgia, serif', fontSize: '1.15rem', fontWeight: 700, color: 'var(--ink)' }}>{team[0].name}</h3>
-              <span style={{
-                fontSize: '0.68rem',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase' as const,
-                background: 'var(--green-xlight)',
-                color: 'var(--green-dark)',
-                padding: '3px 10px',
-                borderRadius: 2,
-              }}>{team[0].title}</span>
+              <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' as const, background: 'var(--green-xlight)', color: 'var(--green-dark)', padding: '3px 10px', borderRadius: 2 }}>{team[0].title}</span>
             </div>
-            <p style={{ fontSize: '0.9rem', color: 'var(--ink-mid)', lineHeight: 1.75 }}>
-              {team[0].bio}
-            </p>
+            <p style={{ fontSize: '0.9rem', color: 'var(--ink-mid)', lineHeight: 1.75 }}>{team[0].bio}</p>
           </div>
         </div>
 
@@ -102,24 +101,9 @@ export default function TeamSection() {
         <div className="about-team-grid">
           {team.slice(1).map((member) => (
             <div key={member.name} className="about-team-card" style={{
-              background: 'var(--bg-soft)',
-              border: '1px solid var(--border)',
-              borderRadius: 6,
-              padding: '32px',
+              background: 'var(--bg-soft)', border: '1px solid var(--border)', borderRadius: 6, padding: '32px',
             }}>
-              <div style={{
-                width: 52,
-                height: 52,
-                borderRadius: '50%',
-                background: 'var(--green-dark)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                color: '#fff',
-                flexShrink: 0,
-              }}>{member.initials}</div>
+              <Avatar photo={(member as any).photo} initials={member.initials} size={76} fontSize="1rem" />
               <div>
                 <h3 style={{ fontFamily: 'var(--font-merriweather), Georgia, serif', fontSize: '0.95rem', fontWeight: 700, color: 'var(--ink)', marginBottom: 4 }}>{member.name}</h3>
                 <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--green-dark)', textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 10 }}>{member.title}</div>
@@ -130,12 +114,7 @@ export default function TeamSection() {
         </div>
 
         {/* Founders note */}
-        <div style={{
-          marginTop: 20,
-          background: '#111827',
-          borderRadius: 6,
-          padding: '32px 40px',
-        }} className="about-founders-note">
+        <div style={{ marginTop: 20, background: '#111827', borderRadius: 6, padding: '32px 40px' }} className="about-founders-note">
           <div style={{ color: 'var(--green-mid)', flexShrink: 0, marginTop: 4 }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
