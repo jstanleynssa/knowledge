@@ -172,7 +172,6 @@ const SS_TOPICS = [
       'Navigating the rules around spousal, survivor, and divorced-spouse benefits — and how to design claiming plans that protect clients who outlive their partners. Covers the key planning windows most advisors miss.',
   },
   {
-  {
     title: 'Social Security & Tax Planning: The Hidden Intersection',
     description:
       'How provisional income, the 85% taxation threshold, and Roth conversion sequencing interact with Social Security — and why ignoring this connection costs clients real money. A must-attend for advisors who integrate tax and income planning.',
