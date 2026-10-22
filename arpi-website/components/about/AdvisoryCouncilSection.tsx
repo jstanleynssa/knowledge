@@ -81,24 +81,8 @@ export default function AdvisoryCouncilSection() {
               The ARPI Founding Advisory Council is a small, working group of outside experts who
               strengthen ARPI&apos;s credentials, keep them practical and credible, and open doors to the
               professionals we serve. Council members share field expertise, pressure-test new
-              offerings before they launch, and make introductions where they see fit.{' '}
-              <strong style={{ color: 'var(--ink)' }}>This is an advisory role, not an operational one</strong> — council
-              members bring their perspective; ARPI leadership makes business decisions and credential
-              standards are set independently of enrollment and sales.
+              offerings before they launch, and make introductions where they see fit.
             </p>
-            <div style={{ display: 'flex', gap: 32, marginTop: 20, flexWrap: 'wrap' as const }}>
-              {[
-                { label: 'Members', value: '5–7' },
-                { label: 'First Meeting', value: 'November 2026' },
-                { label: 'Term Length', value: 'Two Years' },
-                { label: 'Meeting Cadence', value: 'Monthly → Quarterly' },
-              ].map((s) => (
-                <div key={s.label}>
-                  <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--ink)', lineHeight: 1 }}>{s.value}</div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--ink-light)', marginTop: 4 }}>{s.label}</div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
 
