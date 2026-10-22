@@ -136,7 +136,7 @@ const SPEAKER_PREVIEWS = [
   },
   {
     name: 'Jennifer Surmacz',
-    title: 'Estate Planning Counsel, Posterity Legal Services',
+    title: 'ARPI Estate Planning Counsel',
     creds: 'J.D.',
     photo: 'https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/jennifer-surmacz.jpg',
     initials: 'JS',
@@ -612,7 +612,7 @@ export default async function SpeakingPage({
                 <div className="sp-speaker-bio">
                   <div className="sp-speaker-specialty sp-speaker-specialty--warm">Estate Planning &amp; Legal Strategy</div>
                   <h3 className="sp-speaker-name">Jennifer Surmacz</h3>
-                  <div className="sp-speaker-title">Estate Planning Counsel, Posterity Legal Services</div>
+                  <div className="sp-speaker-title">ARPI Estate Planning Counsel</div>
                   <div className="sp-speaker-creds">J.D. &middot; Licensed in MO, OK, NV &amp; MD</div>
                   <p className="sp-speaker-body">
                     Jennifer Surmacz is the President and Chief Counsel of Posterity Legal Services, a Missouri-based
