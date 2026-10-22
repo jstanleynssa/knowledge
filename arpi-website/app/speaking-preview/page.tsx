@@ -103,7 +103,7 @@ const SPEAKER_PREVIEWS = [
     specialty: 'Social Security',
     highlights: [
       'Social Security Benefit Optimization',
-      'Spousal & Survivor Benefit Strategies',
+      'Social Security in Practice: A Framework for Every Client Conversation',
     ],
   },
   {
@@ -157,6 +157,11 @@ const SS_TOPICS = [
       'Maximize lifetime income through strategic claiming decisions — timing, spousal coordination, and the interplay of work history, PIA formulas, and delayed retirement credits. Attendees leave with a framework they can apply to any client scenario.',
   },
   {
+    title: 'Social Security in Practice: A Framework for Every Client Conversation',
+    description:
+      'Most financial professionals know Social Security matters — but relatively few have a structured, repeatable way to make it central to every planning conversation. That gap costs clients real money and costs advisors real opportunity. Cindi walks through how to build Social Security strategy into your practice framework: how to open the conversation, how to position your expertise, and how to connect benefits planning to the broader retirement income picture in a way that\'s credible and client-ready. Advisors leave with a practical integration framework they can apply immediately.',
+  },
+  {
     title: 'The Solvency of Social Security',
     description:
       'An evidence-based look at the trust fund projections, what depletion actually means, and how advisors can confidently address the question every pre-retiree is asking. Separates political noise from actuarial reality.',
@@ -167,10 +172,6 @@ const SS_TOPICS = [
       'Navigating the rules around spousal, survivor, and divorced-spouse benefits — and how to design claiming plans that protect clients who outlive their partners. Covers the key planning windows most advisors miss.',
   },
   {
-    title: 'The Claiming Decision: Age 62, 70, and Everything In Between',
-    description:
-      'Breaking down the break-even math, health considerations, cash flow needs, and the tax implications that determine the optimal claiming window for each client. Practical, case-driven, and immediately applicable.',
-  },
   {
     title: 'Social Security & Tax Planning: The Hidden Intersection',
     description:
