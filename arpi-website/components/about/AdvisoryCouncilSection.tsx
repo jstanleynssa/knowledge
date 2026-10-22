@@ -3,7 +3,7 @@ const council = [
     name: 'Marc Kiner',
     title: 'NSSA® Co-Founder',
     initials: 'MK',
-    bio: 'Marc Kiner spent more than a decade at the forefront of Social Security education before most of the industry recognized the field. A CPA with 40-plus years of experience and graduate training in Accounting, Finance, and Tax at the University of Cincinnati, he built his consulting and training practice around a core conviction: Social Security decisions are, fundamentally, tax decisions. That insight shaped the NSSA® curriculum he co-created in 2013 — and continues to drive every revision he leads as its course developer and instructor.','
+    bio: 'Marc Kiner spent more than a decade at the forefront of Social Security education before most of the industry recognized the field. A CPA with 40-plus years of experience and graduate training in Accounting, Finance, and Tax at the University of Cincinnati, he built his consulting and training practice around a core conviction: Social Security decisions are, fundamentally, tax decisions. That insight shaped the NSSA® curriculum he co-created in 2013 — and continues to drive every revision he leads as its course developer and instructor.',
   },
   {
     name: 'Richard Capezzali',
