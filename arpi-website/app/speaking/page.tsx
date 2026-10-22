@@ -249,7 +249,7 @@ export default function SpeakingPage() {
           <div className="container">
             <div className="sp-section-header" style={{ marginBottom: 48 }}>
               <div className="section-eyebrow">Our Faculty</div>
-              <h2 className="section-title">Three Specialists. One Institute.</h2>
+              <h2 className="section-title">Deep Expertise. One Institute.</h2>
               <p className="section-sub" style={{ margin: '16px auto 0' }}>
                 Click any speaker to jump to their full profile and topic list.
               </p>
