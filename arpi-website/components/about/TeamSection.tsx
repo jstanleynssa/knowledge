@@ -62,7 +62,7 @@ function Avatar({ photo, initials, size, fontSize, bg = 'var(--green-dark)' }: {
       position: 'relative', flexShrink: 0, background: photo ? 'transparent' : bg,
     }}>
       {photo ? (
-        <img src={photo} alt={initials} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }} />
+        <img src={photo} alt={initials} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block', transform: 'scale(1.2)', transformOrigin: 'center 25%' }} />
       ) : (
         <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize, fontWeight: 700, color: '#fff', background: bg }}>
           {initials}

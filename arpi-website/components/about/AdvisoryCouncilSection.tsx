@@ -117,7 +117,7 @@ export default function AdvisoryCouncilSection() {
                 background: member.photo ? 'transparent' : 'rgba(255,255,255,0.12)',
               }}>
                 {member.photo ? (
-                  <img src={member.photo} alt={member.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }} />
+                  <img src={member.photo} alt={member.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block', transform: 'scale(1.2)', transformOrigin: 'center 25%' }} />
                 ) : (
                   <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.9rem', fontWeight: 700, color: '#fff', background: 'rgba(255,255,255,0.12)' }}>
                     {member.initials}
