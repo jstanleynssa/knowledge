@@ -223,12 +223,13 @@ const IRMAA_TOPICS = [
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
-export default function SpeakingPage({
+export default async function SpeakingPage({
   searchParams,
 }: {
-  searchParams: { token?: string }
+  searchParams: Promise<{ token?: string }>
 }) {
-  if (searchParams.token !== PREVIEW_TOKEN) notFound()
+  const { token } = await searchParams
+  if (token !== PREVIEW_TOKEN) notFound()
 
   return (
     <>
