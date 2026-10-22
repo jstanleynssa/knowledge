@@ -3,13 +3,13 @@ const council = [
     name: 'Marc Kiner',
     title: 'NSSA® Co-Founder',
     initials: 'MK',
-    bio: 'Marc is a licensed CPA with over 40 years of experience and advanced degrees in Accounting, Finance, and Tax from the University of Cincinnati. Since 2010 he has run a Social Security consulting and education practice focused on helping individuals maximize their benefits and training advisors across the country to do the same. He co-founded the NSSA® program in 2013 and has served as course developer and instructor ever since — building the curriculum around the intersection of tax strategy and Social Security planning that most credential programs never address.',
+    bio: 'Marc Kiner spent more than a decade at the forefront of Social Security education before most of the industry recognized the field. A CPA with 40-plus years of experience and graduate training in Accounting, Finance, and Tax at the University of Cincinnati, he built his consulting and training practice around a core conviction: Social Security decisions are, fundamentally, tax decisions. That insight shaped the NSSA® curriculum he co-created in 2013 — and continues to drive every revision he leads as its course developer and instructor.','
   },
   {
     name: 'Richard Capezzali',
     title: 'Strategic Advisor',
     initials: 'RC',
-    bio: 'Richard brings a 50-year track record of building, scaling, and exiting education and healthcare companies. He founded the National Institute for Paralegal Arts and Sciences, sold it to Kaplan Inc., and helped grow Kaplan University into one of the largest online higher-education institutions in the US as SVP of Marketing and Sales. He founded Education Connection, co-founded Revolve Capital (managing $100M+ in mortgage notes annually), and served on the board of Digital Media Solutions through its 2020 NYSE listing.',
+    bio: 'Few people in education have built, sold, and scaled as many companies as Richard Capezzali. Over a 50-year career spanning higher education, healthcare, and financial services, he has founded enterprises, driven them to acquisition, and grown acquirers into market leaders — most notably helping transform Kaplan University into one of the country\'s largest online institutions as SVP of Marketing and Sales. He later co-founded Revolve Capital (managing $100M+ in mortgage notes annually) and served on the board of Digital Media Solutions through its 2020 NYSE listing.',
   },
   {
     name: 'Bill Mitchell',
@@ -106,8 +106,8 @@ export default function AdvisoryCouncilSection() {
         <div className="about-team-grid">
           {council.map((member) => (
             <div key={member.name} className="about-team-card" style={{
-              background: '#fff',
-              border: '1px solid var(--border)',
+              background: 'var(--green-900)',
+              border: '1px solid var(--green-dark)',
               borderRadius: 6,
               padding: '32px',
             }}>
@@ -115,7 +115,7 @@ export default function AdvisoryCouncilSection() {
                 width: 52,
                 height: 52,
                 borderRadius: '50%',
-                background: 'var(--green-900)',
+                background: 'rgba(255,255,255,0.12)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -125,9 +125,9 @@ export default function AdvisoryCouncilSection() {
                 flexShrink: 0,
               }}>{member.initials}</div>
               <div>
-                <h3 style={{ fontFamily: 'var(--font-merriweather), Georgia, serif', fontSize: '0.95rem', fontWeight: 700, color: 'var(--ink)', marginBottom: 4 }}>{member.name}</h3>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--green-dark)', textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 10 }}>{member.title}</div>
-                <p style={{ fontSize: '0.85rem', color: 'var(--ink-mid)', lineHeight: 1.7 }}>{member.bio}</p>
+                <h3 style={{ fontFamily: 'var(--font-merriweather), Georgia, serif', fontSize: '0.95rem', fontWeight: 700, color: '#fff', marginBottom: 4 }}>{member.name}</h3>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--green-light)', textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 10 }}>{member.title}</div>
+                <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.7 }}>{member.bio}</p>
               </div>
             </div>
           ))}
