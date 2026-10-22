@@ -735,6 +735,40 @@
   color: #7dbd98;
 }
 
+/* ── Warm / Beige (Jennifer Surmacz) color variants ────────────────── */
+.sp-speaker-photo-wrap--warm  { background: #7a6040; }
+
+.sp-speaker-specialty--warm {
+  background: #f5ede3;
+  color: #7a6040;
+}
+
+.sp-topics-header--warm { background: #f5ede3; }
+
+.sp-topics-avatar--warm { background: #7a6040; }
+
+.sp-topic-card--warm:hover { background: #faf7f3; }
+
+.sp-topic-custom-icon--warm {
+  background: #f5ede3;
+  color: #7a6040;
+}
+
+.sp-topic-custom-link--warm        { color: #7a6040; }
+.sp-topic-custom-link--warm:hover  { color: #9e7d52; }
+
+.sp-topic-num--warm { color: #c4a47c; }
+
+.sp-preview-photo-wrap--warm { background: #7a6040; }
+
+.sp-preview-specialty--warm {
+  background: #f5ede3;
+  color: #7a6040;
+}
+
+.sp-preview-link--warm       { color: #7a6040; }
+.sp-preview-link--warm:hover { color: #9e7d52; }
+
 .sp-topic-keynote-badge {
   display: inline-flex;
   align-items: center;

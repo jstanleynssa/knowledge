@@ -134,6 +134,20 @@ const SPEAKER_PREVIEWS = [
       'Financial Wellbeing Is a Workforce Strategy',
     ],
   },
+  {
+    name: 'Jennifer Surmacz',
+    title: 'Estate Planning Counsel, Posterity Legal Services',
+    creds: 'J.D.',
+    photo: 'https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/jennifer-surmacz.jpg',
+    initials: 'JS',
+    href: '#jennifer-surmacz',
+    color: 'warm',
+    specialty: 'Estate Planning & Legal Strategy',
+    highlights: [
+      'Beneficiary Designations: The Legal Landmines Advisors Miss',
+      'Tax Mitigation Through Estate Structure',
+    ],
+  },
 ]
 
 const SS_TOPICS = [
@@ -221,6 +235,34 @@ const IRMAA_TOPICS = [
   },
 ]
 
+const ESTATE_TOPICS = [
+  {
+    title: 'Wills, Trusts, and the Probate Trap',
+    description:
+      'Most financial advisors know their clients need an estate plan — but few understand what happens when one is missing or outdated. Jennifer walks through what probate actually looks like from the inside: the cost, the timeline, the family conflict, and how a properly structured estate plan makes the advisor\'s work matter long after the client is gone.',
+  },
+  {
+    title: 'Beneficiary Designations: The Legal Landmines Advisors Miss',
+    description:
+      'Beneficiary designations override wills. They supersede trusts. And they are updated far less often than the financial accounts they govern. Jennifer explains the legal hierarchy of asset transfer and the real-world scenarios where outdated, incomplete, or conflicting beneficiary forms undo years of careful financial planning.',
+  },
+  {
+    title: 'Trusts Decoded: A Practitioner\'s Guide for Financial Advisors',
+    description:
+      'Revocable living trusts, irrevocable trusts, special needs trusts, guardianship trusts — advisors encounter these structures constantly but rarely have a practicing attorney explain how they work under the law. Jennifer covers the mechanics, the triggers, and the practical limits of each, so advisors can have more informed conversations and build stronger referral relationships with estate attorneys.',
+  },
+  {
+    title: 'Healthcare Directives and the Legal Side of End-of-Life Planning',
+    description:
+      'Powers of attorney, healthcare directives, and living wills have direct financial implications that fall squarely in the advisor\'s lane. Jennifer explains what each document does, where they fail, and how advisors can identify planning gaps before a health crisis turns a sound financial plan into a legal problem.',
+  },
+  {
+    title: 'Tax Mitigation Through Estate Structure',
+    description:
+      'The intersection of estate law and tax strategy is where the most value gets destroyed — or protected. Jennifer covers the legal structures available for tax mitigation at death: stepped-up basis, charitable trusts, 1031 exchange strategies, and irrevocable trust structures that reduce estate tax exposure. Designed for advisors who want to understand the law well enough to be a better partner to their clients\' estate attorneys.',
+  },
+]
+
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 export default async function SpeakingPage({
@@ -264,7 +306,7 @@ export default async function SpeakingPage({
                 Click any speaker to jump to their full profile and topic list.
               </p>
             </div>
-            <div className="sp-preview-grid">
+            <div className="sp-preview-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
               {SPEAKER_PREVIEWS.map((s) => (
                 <div key={s.name} className="sp-preview-card">
                   <div className={`sp-preview-photo-wrap sp-preview-photo-wrap--${s.color}`}>
@@ -548,6 +590,84 @@ export default async function SpeakingPage({
                         end-of-life planning, contact us to design a session built around it.
                       </p>
                       <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-topic-custom-link sp-topic-custom-link--celp">
+                        Discuss a Custom Presentation →
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+            {/* ── Jennifer Surmacz ── */}
+            <div className="sp-speaker-block sp-speaker-block--alt" id="jennifer-surmacz">
+              <div className="sp-speaker-card sp-speaker-card--reverse">
+                <div className="sp-speaker-photo-wrap sp-speaker-photo-wrap--warm">
+                  <img
+                    src="https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/site-resources/jennifer-surmacz.jpg"
+                    alt="Jennifer Surmacz — Estate Planning Counsel"
+                    className="sp-speaker-photo"
+                  />
+                  <div className="sp-speaker-photo-fallback" aria-hidden="true">JS</div>
+                </div>
+                <div className="sp-speaker-bio">
+                  <div className="sp-speaker-specialty sp-speaker-specialty--warm">Estate Planning &amp; Legal Strategy</div>
+                  <h3 className="sp-speaker-name">Jennifer Surmacz</h3>
+                  <div className="sp-speaker-title">Estate Planning Counsel, Posterity Legal Services</div>
+                  <div className="sp-speaker-creds">J.D. &middot; Licensed in MO, OK, NV &amp; MD</div>
+                  <p className="sp-speaker-body">
+                    Jennifer Surmacz is the President and Chief Counsel of Posterity Legal Services, a Missouri-based
+                    estate planning firm she founded in 2020 after years of general practice and federal litigation.
+                    Licensed in four jurisdictions, she brings a multi-state legal perspective to estate planning —
+                    and a practitioner&apos;s eye for the documents and structures that protect family wealth across
+                    generations. Her sessions for financial professionals translate complex estate law into working
+                    knowledge advisors can use: to identify planning gaps, ask better questions, and build stronger
+                    relationships with estate attorneys. She holds a J.D. from Oklahoma City University School of Law
+                    and is a national champion in Tae Kwon Do.
+                  </p>
+                  <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-speaker-book-btn">
+                    Request Booking
+                  </a>
+                </div>
+              </div>
+              <div className="sp-topics-block">
+                <div className="sp-topics-header sp-topics-header--warm">
+                  <div className="sp-topics-speaker-badge">
+                    <div className="sp-topics-avatar sp-topics-avatar--warm">JS</div>
+                    <div>
+                      <div className="sp-topics-speaker-name">Jennifer Surmacz</div>
+                      <div className="sp-topics-speaker-sub">Estate Planning &amp; Legal Strategy Topics</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="sp-topics-grid">
+                  {ESTATE_TOPICS.map((t, i) => (
+                    <div key={i} className="sp-topic-card sp-topic-card--warm">
+                      <div className="sp-topic-num sp-topic-num--warm">{String(i + 1).padStart(2, '0')}</div>
+                      <div>
+                        <h4 className="sp-topic-title">{t.title}</h4>
+                        <p className="sp-topic-desc">{t.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                  <div className="sp-topic-card sp-topic-card--warm sp-topic-card--custom">
+                    <div className="sp-topic-custom-icon sp-topic-custom-icon--warm">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="sp-topic-title">Want a Custom Topic?</h4>
+                      <p className="sp-topic-desc">
+                        Jennifer regularly develops sessions around the specific estate planning and legal
+                        compliance questions your audience faces — from jurisdiction-specific rules to deep
+                        dives on trust structures, ERISA considerations, or probate avoidance strategies.
+                        Contact us to build a session around your group&apos;s real planning challenges.
+                      </p>
+                      <a href="/contact?subject=Speaking+Engagement+Inquiry" className="sp-topic-custom-link sp-topic-custom-link--warm">
                         Discuss a Custom Presentation →
                       </a>
                     </div>
