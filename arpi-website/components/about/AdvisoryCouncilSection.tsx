@@ -2,18 +2,18 @@ const P = 'https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/sit
 
 const council = [
   {
-    name: 'Marc Kiner',
-    title: 'NSSA® Co-Founder',
-    initials: 'MK',
-    photo: `${P}/marc-kiner.png`,
-    bio: 'Marc Kiner spent more than a decade at the forefront of Social Security education before most of the industry recognized the field. A CPA with 40-plus years of experience and graduate training in Accounting, Finance, and Tax at the University of Cincinnati, he built his consulting and training practice around a core conviction: Social Security decisions are, fundamentally, tax decisions. That insight shaped the NSSA® curriculum he co-created in 2013 — and continues to drive every revision he leads as its course developer and instructor.',
-  },
-  {
     name: 'Richard Capezzali',
     title: 'Strategic Advisor',
     initials: 'RC',
     photo: `${P}/richard-capezzali.png`,
     bio: 'Few people in education have built, sold, and scaled as many companies as Richard Capezzali. Over a 50-year career spanning higher education, healthcare, and financial services, he has founded enterprises, driven them to acquisition, and grown acquirers into market leaders — most notably helping transform Kaplan University into one of the country\'s largest online institutions as SVP of Marketing and Sales. He later co-founded Revolve Capital (managing $100M+ in mortgage notes annually) and served on the board of Digital Media Solutions through its 2020 NYSE listing.',
+  },
+  {
+    name: 'Tyrone Clark',
+    title: 'Founder, Brokers\' Choice of America',
+    initials: 'TC',
+    photo: `${P}/tyrone-clark.png`,
+    bio: 'Tyrone Clark is the founder and President of Brokers\' Choice of America, one of the nation\'s most active annuity marketing organizations. Over more than 23 years, BCA has facilitated over $8 billion in annuity premium through a network of more than 1,000 distributors. A nationally recognized expert in annuities, Tyrone has given more than 2,000 consumer seminars to over 50,000 individuals across 49 states, authored multiple books on annuities, and been featured in over 20 national publications and numerous television and radio programs.',
   },
   {
     name: 'Bill Mitchell',
@@ -44,19 +44,20 @@ const council = [
     bio: 'Laurie Baughman brings journalism, marketing, advisor recruiting, and wealth management experience to her advisory role. A University of Missouri–Columbia graduate in Journalism, she began her career in public relations and advertising before moving into financial services, where she has worked across marketing, recruiting, and wealth management. She collaborates with the Sea Captain Performance team to develop leadership and educational content for financial professionals and emerging leaders. She is based in St. Louis, Missouri.',
   },
   {
+    name: 'Marc Kiner',
+    title: 'NSSA® Co-Founder',
+    initials: 'MK',
+    photo: `${P}/marc-kiner.png`,
+    bio: 'Marc Kiner spent more than a decade at the forefront of Social Security education before most of the industry recognized the field. A CPA with 40-plus years of experience and graduate training in Accounting, Finance, and Tax at the University of Cincinnati, he built his consulting and training practice around a core conviction: Social Security decisions are, fundamentally, tax decisions. That insight shaped the NSSA® curriculum he co-created in 2013 — and continues to drive every revision he leads as its course developer and instructor.',
+  },
+  {
     name: 'Jennifer Surmacz',
     title: 'ARPI Estate Planning Counsel',
     initials: 'JS',
     photo: `${P}/jennifer-surmacz.png`,
     bio: 'Jennifer Surmacz is an estate planning attorney and the founder of Posterity Legal Services, a firm she built after years of general practice and federal litigation. Licensed across four states, she brings a practitioner\'s perspective on the legal structures that protect family wealth — wills, trusts, healthcare directives, and the funding steps that most plans skip entirely. She developed proprietary estate planning software to close that gap and trains financial professionals on how legal documents and financial strategies work in concert. She is a national champion in Tae Kwon Do.',
   },
-  {
-    name: 'Tyrone Clark',
-    title: 'Founder, Brokers\' Choice of America',
-    initials: 'TC',
-    photo: `${P}/tyrone-clark.png`,
-    bio: 'Tyrone Clark is the founder and President of Brokers\' Choice of America, one of the nation\'s most active annuity marketing organizations. Over more than 23 years, BCA has facilitated over $8 billion in annuity premium through a network of more than 1,000 distributors. A nationally recognized expert in annuities, Tyrone has given more than 2,000 consumer seminars to over 50,000 individuals across 49 states, authored multiple books on annuities, and been featured in over 20 national publications and numerous television and radio programs.',
-  },
+
 ]
 
 export default function AdvisoryCouncilSection() {
