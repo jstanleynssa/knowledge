@@ -3,7 +3,7 @@ const P = 'https://eqipvrcmugnvkextqmym.supabase.co/storage/v1/object/public/sit
 const team = [
   {
     name: 'Jason Stanley',
-    title: 'Managing Director',
+    title: 'CEO',
     initials: 'JS',
     photo: `${P}/jason-stanley.jpg`,
     bio: 'Jason is a business development and strategy leader whose work has consistently lived at the intersection of technology, brand, and marketing. His background spans creative direction, agency leadership, digital transformation, and CMO work — always with the same focus: building the systems, platforms, and infrastructure that let organizations grow with intention. He completed AI and business strategy coursework at MIT Sloan School of Management in 2023, work that now informs how he thinks about the role of artificial intelligence in modern business development and member experience. At ARPI, he leads strategy, technology, marketing, and member experience — designing the growth and operational frameworks that are expanding the reach of professional certification in retirement income planning.',
