@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { createClient } from '@supabase/supabase-js'
 
 export const runtime = 'nodejs'
 
@@ -9,12 +10,27 @@ function getResend() {
 const FROM = 'ARPI <engage@arpinstitute.com>'
 const NOTIFY = 'jstanley@arpinstitute.com'
 
+function getSupabaseAdmin() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!
+  )
+}
+
 export async function POST(req: NextRequest) {
   try {
     const { name, email, background, interest } = await req.json()
 
     if (!name || !email || !background || !interest) {
       return NextResponse.json({ ok: false, error: 'Missing required fields.' }, { status: 400 })
+    }
+
+    // Persist to DB first (non-blocking — if table missing, we still send email)
+    try {
+      const supabase = getSupabaseAdmin()
+      await supabase.from('celp_interest_submissions').insert({ name, email, background, interest })
+    } catch (dbErr) {
+      console.error('celp-interest db error (non-fatal):', dbErr)
     }
 
     const resend = getResend()
