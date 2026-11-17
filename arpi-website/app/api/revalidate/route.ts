@@ -11,7 +11,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 
-const ALLOWED_PATHS = ['/', '/blog']
+const ALLOWED_PATHS = ['/', '/blog', '/find-an-advisor']
 
 export async function POST(req: NextRequest) {
   try {
