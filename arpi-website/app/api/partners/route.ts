@@ -1,39 +1,30 @@
 // app/api/partners/route.ts
-// Public GET endpoint: returns all approved CELP® partners from celp_partners.
-// Returns only public-safe fields (no email, phone, website, linkedin, edit_token).
-// Service role key used server-side for a direct read; the response is public.
+// Public GET endpoint: proxies to the Epilogue platform partner directory.
+// Epilogue is the source of truth for approved marketplace partners.
+// Source: https://epilogue-kohl.vercel.app/api/partners
 
 import { NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
 
 export const runtime = 'nodejs'
 
-function admin() {
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-  )
-}
+const EPILOGUE_PARTNERS_URL =
+  process.env.EPILOGUE_API_URL
+    ? `${process.env.EPILOGUE_API_URL}/api/partners`
+    : 'https://epilogue-kohl.vercel.app/api/partners'
 
 export async function GET() {
   try {
-    const supabase = admin()
+    const res = await fetch(EPILOGUE_PARTNERS_URL, {
+      next: { revalidate: 300 }, // cache for 5 minutes
+    })
 
-    const { data, error } = await supabase
-      .from('celp_partners')
-      .select(
-        'id, role_id, role_label, first_name, last_name, organization, street_address, city, state, zip, lat, lng, clients_per_year, referral_direction, about'
-      )
-      .eq('status', 'approved')
-      .not('is_sample', 'eq', true)  // exclude seed/sample records
-      .order('organization', { ascending: true })
-
-    if (error) {
-      console.error('[api/partners] fetch error:', error.message)
+    if (!res.ok) {
+      console.error('[api/partners] Epilogue returned', res.status)
       return NextResponse.json({ error: 'Could not load partners.' }, { status: 500 })
     }
 
-    return NextResponse.json({ partners: data ?? [] })
+    const data = await res.json()
+    return NextResponse.json(data)
   } catch (err) {
     console.error('[api/partners] unexpected error:', err)
     return NextResponse.json({ error: 'Server error.' }, { status: 500 })
