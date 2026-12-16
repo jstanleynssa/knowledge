@@ -5,7 +5,6 @@ import Footer from '@/components/Footer'
 import Image from 'next/image'
 import { fmt, TUITION_CELP, CERT_CELP, TOTAL_CELP } from '@/lib/pricing'
 import CelpApplyForm from '@/components/credentials/CelpApplyForm'
-import CelpApplicationProcess from '@/components/credentials/CelpApplicationProcess'
 import CurriculumAccordion, { type Module } from '@/components/credentials/CurriculumAccordion'
 import FaqAccordion, { type FaqItem } from '@/components/credentials/FaqAccordion'
 import WhoForInteractive from '@/components/credentials/WhoForInteractive'
@@ -600,16 +599,18 @@ export default function CELPPage() {
           </div>
         </section>
 
-        {/* ── Application Process ── */}
+        {/* ── Apply for Consideration ── */}
         <section id="apply" className="section" style={{ background: '#f8fafc' }}>
-          <div className="container" style={{ maxWidth: 960 }}>
-            <p className="section-eyebrow">How to Apply</p>
-            <h2 className="section-h2">The CELP® Application Process</h2>
-            <p className="section-intro" style={{ marginBottom: 48 }}>
-              Admission to CELP® is selective. The process is designed to be thorough but efficient —
-              most applicants complete the formal application in a single sitting.
+          <div className="container" style={{ maxWidth: 720 }}>
+            <p className="section-eyebrow">Get Started</p>
+            <h2 className="section-h2">Express Your Interest in CELP®</h2>
+            <p className="section-intro" style={{ marginBottom: 40 }}>
+              CELP® launches Q4 2026. This form is your first step — not the formal application.
+              Tell us about yourself and why you&rsquo;re pursuing CELP®, and we&rsquo;ll be in touch
+              with formal application details, timeline, and next steps before anything is required
+              of you.
             </p>
-            <CelpApplicationProcess />
+            <CelpApplyForm />
           </div>
         </section>
 
