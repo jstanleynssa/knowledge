@@ -1,25 +1,21 @@
-import { cookies } from 'next/headers'
-import { redirect } from 'next/navigation'
+import { NextRequest, NextResponse } from 'next/server'
 import { getCelpSupabase } from '@/lib/celp-supabase'
 import { signApplicationToken } from '@/lib/celp-tokens'
 
-export const dynamic = 'force-dynamic'
-export const metadata = { title: 'CELP Preview Session', robots: { index: false, follow: false } }
+export const runtime = 'nodejs'
 
-export default async function PreviewSessionPage() {
-  // Admin gate
-  const store = await cookies()
-  const auth = store.get('admin_auth')?.value
+export async function GET(req: NextRequest) {
+  // Admin auth check
+  const auth = req.cookies.get('admin_auth')?.value
   if (!process.env.ADMIN_PASSWORD || auth !== process.env.ADMIN_PASSWORD) {
-    redirect('/admin/celp-interest')
+    return NextResponse.redirect(new URL('/admin/celp-interest', req.url))
   }
 
   const supabase = getCelpSupabase()
-
-  // Look for an existing preview application, or create one
   const previewEmail = 'preview@arpinstitute.com'
 
-  let { data: app } = await supabase
+  // Find or create preview application
+  const { data: existing } = await supabase
     .from('celp_applications')
     .select('id')
     .eq('email', previewEmail)
@@ -27,7 +23,9 @@ export default async function PreviewSessionPage() {
     .limit(1)
     .single()
 
-  if (!app) {
+  let appId: string | null = existing?.id ?? null
+
+  if (!appId) {
     const { data: newApp } = await supabase
       .from('celp_applications')
       .insert({
@@ -48,22 +46,32 @@ export default async function PreviewSessionPage() {
       })
       .select('id')
       .single()
-    app = newApp
+    appId = newApp?.id ?? null
   } else {
-    // Reset to fee_paid so the full form is accessible
+    // Reset to fee_paid so full form is accessible
     await supabase
       .from('celp_applications')
-      .update({ status: 'fee_paid', formal_application_status: 'pending' })
-      .eq('id', app.id)
+      .update({
+        status: 'fee_paid',
+        formal_application_status: 'pending',
+        application_submitted_at: null,
+      })
+      .eq('id', appId)
+
+    // Clear any prior assessment/written submissions so form starts fresh
+    await supabase.from('celp_assessment_submissions').delete().eq('application_id', appId)
+    await supabase.from('celp_written_submissions').delete().eq('application_id', appId)
   }
 
-  if (!app) {
-    return <div style={{ padding: 40, color: '#dc2626' }}>Failed to create preview session.</div>
+  if (!appId) {
+    return new NextResponse('Failed to create preview session', { status: 500 })
   }
 
-  // Issue token and set cookie
-  const token = signApplicationToken(app.id)
-  store.set('celp_app_token', token, {
+  const token = signApplicationToken(appId)
+  const dest = new URL('/credentials/celp/apply/application', req.url)
+
+  const response = NextResponse.redirect(dest)
+  response.cookies.set('celp_app_token', token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
@@ -71,5 +79,5 @@ export default async function PreviewSessionPage() {
     path: '/credentials/celp/apply',
   })
 
-  redirect('/credentials/celp/apply/application')
+  return response
 }
