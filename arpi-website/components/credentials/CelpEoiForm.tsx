@@ -48,7 +48,7 @@ export default function CelpEoiForm() {
       // Redirect to Kajabi application fee checkout
       // Jason will configure this URL in Kajabi; include applicationId as reference
       const kajabiUrl = process.env.NEXT_PUBLIC_CELP_FEE_URL
-        ?? 'https://academy.arpinstitute.com/offers/celp-application-fee'
+        ?? 'https://academy.arpinstitute.com/offers/z6gFDnt7/checkout'
       window.location.href = `${kajabiUrl}?prefill_email=${encodeURIComponent(form.email)}`
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong.')
