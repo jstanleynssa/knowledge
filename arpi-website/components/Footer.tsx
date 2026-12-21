@@ -115,6 +115,8 @@ export default function Footer() {
               <a href="/privacy">Privacy Policy</a>
               <a href="/terms">Terms of Service</a>
               <a href="/accessibility">Accessibility</a>
+              <a href="/code-of-ethics">Code of Ethics</a>
+              <a href="/disciplinary-procedures">Disciplinary Procedures</a>
             </div>
           </div>
           <div className="footer-copyright">
