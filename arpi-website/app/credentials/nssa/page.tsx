@@ -187,7 +187,7 @@ const modules: Module[] = [
     isFinal: true,
     items: [
       '100-question multiple choice exam',
-      '75% passing score required',
+      '70% passing score required',
       'Proctored online',
       'NSSA® certificate issued upon passing',
     ],

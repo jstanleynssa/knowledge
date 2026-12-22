@@ -197,7 +197,7 @@ const modules: Module[] = [
     isFinal: true,
     items: [
       '75-question multiple choice exam',
-      '75% passing score required',
+      '70% passing score required',
       'Proctored online',
       'IRMAACP™ certificate issued upon passing',
     ],
